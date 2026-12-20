@@ -1,0 +1,120 @@
+name: Release
+
+# Publish by pushing a version tag, e.g.:  git tag -a v0.1.0 -m "v0.1.0" && git push origin v0.1.0
+# Tags containing a hyphen (v0.2.0-rc.1) are published as pre-releases.
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+permissions:
+  contents: write
+
+env:
+  APT_DEPS: >-
+    cmake g++ git libvulkan1
+    libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxkbcommon-dev
+
+jobs:
+  release:
+    name: Build and publish ${{ github.ref_name }}
+    # Oldest supported runner, so the binary runs on the widest range of glibc versions.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the project version
+        run: |
+          set -euo pipefail
+          tag_version="${GITHUB_REF_NAME#v}"
+          base_version="${tag_version%%-*}"
+          cmake_version=$(sed -nE 's/^project\(process-hibernation-manager VERSION ([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' CMakeLists.txt)
+          if [ "$base_version" != "$cmake_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match project VERSION '${cmake_version}' in CMakeLists.txt"
+            exit 1
+          fi
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/        { exit }
+            on && /^\[[^]]+\]: /  { next }
+            on                    { print }
+          ' CHANGELOG.md > notes-body.md
+          if ! grep -q '[^[:space:]]' notes-body.md; then
+            echo "::error::CHANGELOG.md has no entry for [${version}]"
+            exit 1
+          fi
+
+      - name: No font files in the repository
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -iE '\.(ttf|otf|ttc|woff2?|eot)$|(^|/)fonts/'; then
+            echo "::error::Fonts must not be committed"; exit 1
+          fi
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $APT_DEPS
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          name="process-hibernation-manager-${GITHUB_REF_NAME}-linux-x86_64"
+          mkdir -p "dist/${name}"
+          cp build/process-hibernation-manager "dist/${name}/"
+          strip "dist/${name}/process-hibernation-manager"
+          cp README.md CHANGELOG.md "dist/${name}/"
+          cp -r assets "dist/${name}/assets"
+          tar -C dist -czf "dist/${name}.tar.gz" "${name}"
+          (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
+          echo "ASSET=dist/${name}.tar.gz" >> "$GITHUB_ENV"
+          echo "ASSET_SUM=dist/${name}.tar.gz.sha256" >> "$GITHUB_ENV"
+
+      - name: Compose release notes
+        run: |
+          set -euo pipefail
+          {
+            cat notes-body.md
+            cat <<'NOTES'
+
+          ---
+
+          ### Install
+
+          ```bash
+          tar -xzf process-hibernation-manager-*-linux-x86_64.tar.gz
+          cd process-hibernation-manager-*-linux-x86_64
+          ./process-hibernation-manager
+          ```
+
+          **Requires:** Linux x86_64 with cgroup v2 and a systemd user session, kernel 5.19+ for memory reclaim,
+          swap enabled, a Vulkan driver and X11 or XWayland (`libX11`, `libvulkan`).
+          Built on Ubuntu 22.04 (glibc 2.35). On older distributions build from source; see the README.
+
+          Verify the download: `sha256sum -c process-hibernation-manager-*.tar.gz.sha256`
+          NOTES
+          } > release-notes.md
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          flags=()
+          case "${GITHUB_REF_NAME}" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "${GITHUB_REF_NAME}" "${ASSET}" "${ASSET_SUM}" \
+            --verify-tag \
+            --title "Process Hibernation Manager ${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md \
+            "${flags[@]}"

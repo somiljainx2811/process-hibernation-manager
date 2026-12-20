@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+# A newer push to the same branch/PR cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  APT_DEPS: >-
+    cmake g++ git libvulkan1
+    libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxkbcommon-dev
+
+jobs:
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No font files in the repository
+        run: |
+          set -euo pipefail
+          found=$(git ls-files | grep -iE '\.(ttf|otf|ttc|woff2?|eot)$|(^|/)fonts/' || true)
+          if [ -n "$found" ]; then
+            echo "::error::Fonts must not be committed (the app uses system fonts):"
+            echo "$found"
+            exit 1
+          fi
+
+      - name: SVG assets are well-formed XML
+        run: |
+          set -euo pipefail
+          for f in assets/*.svg; do
+            python3 -c "import sys, xml.dom.minidom as m; m.parse(sys.argv[1])" "$f"
+            echo "ok  $f"
+          done
+
+      - name: README references existing files
+        run: |
+          set -euo pipefail
+          status=0
+          for f in $(grep -oE '(src|href)="(assets|docs)/[^"#]*"' README.md | sed -E 's/^[a-z]+="//; s/"$//' | sort -u); do
+            if [ -e "$f" ]; then echo "ok  $f"; else echo "::error::README references missing file: $f"; status=1; fi
+          done
+          exit $status
+
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $APT_DEPS
+
+      - name: Cache downloaded dependencies
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: deps-${{ matrix.os }}-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+
+      - name: Smoke check the binary
+        run: |
+          file build/process-hibernation-manager
+          ldd build/process-hibernation-manager | tee /tmp/ldd.txt
+          if grep -q "not found" /tmp/ldd.txt; then
+            echo "::error::Unresolved shared libraries"; exit 1
+          fi
+
+      - name: Upload binary
+        if: matrix.os == 'ubuntu-22.04'
+        uses: actions/upload-artifact@v4
+        with:
+          name: process-hibernation-manager-linux-x86_64
+          path: build/process-hibernation-manager
+          if-no-files-found: error
+          retention-days: 7

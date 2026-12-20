@@ -266,6 +266,10 @@ cat /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/cgroup.c
                                               # expect: the list contains "memory"
 ```
 
+> **Prefer a prebuilt binary?** Download the latest `process-hibernation-manager-*-linux-x86_64.tar.gz` from the
+> repository's **Releases** page, verify it with the included `.sha256` file, extract it and run the binary. You
+> still need the runtime requirements above. Otherwise build from source:
+
 ### 1 · Install build dependencies
 
 ```bash
@@ -468,6 +472,8 @@ grep -i swap /proc/$PID/smaps_rollup   # swap used by the process
 | `src/gpu/` | wgpu-native device, surface and frame setup |
 | `src/window/` | GLFW window and event callbacks |
 | `assets/` | README graphics |
+| `.github/workflows/` | `ci.yml` (build + checks on every push and PR) and `release.yml` (publishes a release when a `vX.Y.Z` tag is pushed) |
+| `CHANGELOG.md`, `docs/RELEASING.md` | release history and the steps for cutting a release |
 
 </details>
 
@@ -481,6 +487,7 @@ grep -i swap /proc/$PID/smaps_rollup   # swap used by the process
 - [x] Multi-select freeze, Unfreeze all, light and dark themes
 - [x] Protected-process list and shared-group detection
 - [x] Everything thaws on exit; no bundled fonts or other binary assets
+- [x] Continuous integration and tag-driven GitHub releases with checksums
 
 **Not included yet**
 
@@ -488,7 +495,7 @@ grep -i swap /proc/$PID/smaps_rollup   # swap used by the process
 - [ ] Remembering preferences (theme, selection) between runs
 - [ ] Freezing apps that share a cgroup, by moving them into their own
 - [ ] cgroup v1 and non-systemd setups
-- [ ] Automated tests and continuous integration
+- [ ] Automated tests
 - [ ] Packaging (Flatpak / AppImage / distribution packages)
 
 <a id="faq"></a>
