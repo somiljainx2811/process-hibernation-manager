@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1014"/><stop offset="1" stop-color="#171A2B"/></linearGradient><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ECEEF4"/><stop offset="1" stop-color="#8EA3FF"/></linearGradient><linearGradient id="ig" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#73D1FA" stop-opacity=".55"/><stop offset="1" stop-color="#73D1FA" stop-opacity=".9"/></linearGradient><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.g1{animation:d1 14s ease-in-out infinite alternate}.g2{animation:d2 17s ease-in-out infinite alternate}@keyframes d1{to{transform:translate(120px,40px)}}@keyframes d2{to{transform:translate(-140px,-50px)}}
+.rise{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.frost{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);animation:frost 9s ease-in-out infinite}
+@keyframes frost{0%,20%{transform:scaleX(0)}32%,82%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
+.show{opacity:0;animation:show 9s ease-in-out infinite}
+@keyframes show{0%,28%{opacity:0}34%,82%{opacity:1}90%,100%{opacity:0}}
+.run{animation:run 9s ease-in-out infinite}
+@keyframes run{0%,28%{opacity:1}34%,82%{opacity:0}90%,100%{opacity:1}}</style>
+<rect width="1200" height="360" rx="26" fill="url(#bg)"/>
+<g filter="url(#blur)"><circle class="g1" cx="260" cy="120" r="150" fill="#5468F0" opacity=".35"/><circle class="g2" cx="980" cy="260" r="170" fill="#73D1FA" opacity=".20"/></g>
+<rect x="1" y="1" width="1198" height="358" rx="25" fill="none" stroke="#383C4A" stroke-width="2"/>
+<g>
+<rect x="650" y="36" width="486" height="62" rx="16" fill="#1A1C23" stroke="#383C4A" stroke-width="1.5"/>
+<rect class="frost" x="650" y="36" width="486" height="62" rx="16" fill="#73D1FA" fill-opacity=".16" style="animation-delay:0s"/>
+<rect class="show" x="650" y="36" width="486" height="62" rx="16" fill="none" stroke="#73D1FA" stroke-width="1.5" style="animation-delay:0s"/>
+<circle cx="680" cy="67" r="9" fill="#22242D"/>
+<circle class="show" cx="680" cy="67" r="9" fill="#73D1FA" style="animation-delay:0s"/>
+<text x="704" y="64" font-size="20" font-weight="700" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">firefox</text>
+<text class="run" x="704" y="85" font-size="13" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:0s">Running</text>
+<text class="show" x="704" y="85" font-size="13" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:0s">Frozen</text>
+<text class="run" x="1114" y="73" text-anchor="end" font-size="15" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:0s">1.4 GB RAM</text>
+<text class="show" x="1114" y="73" text-anchor="end" font-size="15" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:0s">1.4 GB swap</text>
+</g><g>
+<rect x="650" y="110" width="486" height="62" rx="16" fill="#1A1C23" stroke="#383C4A" stroke-width="1.5"/>
+<rect class="frost" x="650" y="110" width="486" height="62" rx="16" fill="#73D1FA" fill-opacity=".16" style="animation-delay:-2.25s"/>
+<rect class="show" x="650" y="110" width="486" height="62" rx="16" fill="none" stroke="#73D1FA" stroke-width="1.5" style="animation-delay:-2.25s"/>
+<circle cx="680" cy="141" r="9" fill="#22242D"/>
+<circle class="show" cx="680" cy="141" r="9" fill="#73D1FA" style="animation-delay:-2.25s"/>
+<text x="704" y="138" font-size="20" font-weight="700" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">code</text>
+<text class="run" x="704" y="159" font-size="13" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-2.25s">Running</text>
+<text class="show" x="704" y="159" font-size="13" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-2.25s">Frozen</text>
+<text class="run" x="1114" y="147" text-anchor="end" font-size="15" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-2.25s">980 MB RAM</text>
+<text class="show" x="1114" y="147" text-anchor="end" font-size="15" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-2.25s">980 MB swap</text>
+</g><g>
+<rect x="650" y="184" width="486" height="62" rx="16" fill="#1A1C23" stroke="#383C4A" stroke-width="1.5"/>
+<rect class="frost" x="650" y="184" width="486" height="62" rx="16" fill="#73D1FA" fill-opacity=".16" style="animation-delay:-4.5s"/>
+<rect class="show" x="650" y="184" width="486" height="62" rx="16" fill="none" stroke="#73D1FA" stroke-width="1.5" style="animation-delay:-4.5s"/>
+<circle cx="680" cy="215" r="9" fill="#22242D"/>
+<circle class="show" cx="680" cy="215" r="9" fill="#73D1FA" style="animation-delay:-4.5s"/>
+<text x="704" y="212" font-size="20" font-weight="700" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">slack</text>
+<text class="run" x="704" y="233" font-size="13" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-4.5s">Running</text>
+<text class="show" x="704" y="233" font-size="13" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-4.5s">Frozen</text>
+<text class="run" x="1114" y="221" text-anchor="end" font-size="15" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-4.5s">640 MB RAM</text>
+<text class="show" x="1114" y="221" text-anchor="end" font-size="15" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-4.5s">640 MB swap</text>
+</g><g>
+<rect x="650" y="258" width="486" height="62" rx="16" fill="#1A1C23" stroke="#383C4A" stroke-width="1.5"/>
+<rect class="frost" x="650" y="258" width="486" height="62" rx="16" fill="#73D1FA" fill-opacity=".16" style="animation-delay:-6.75s"/>
+<rect class="show" x="650" y="258" width="486" height="62" rx="16" fill="none" stroke="#73D1FA" stroke-width="1.5" style="animation-delay:-6.75s"/>
+<circle cx="680" cy="289" r="9" fill="#22242D"/>
+<circle class="show" cx="680" cy="289" r="9" fill="#73D1FA" style="animation-delay:-6.75s"/>
+<text x="704" y="286" font-size="20" font-weight="700" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">thunderbird</text>
+<text class="run" x="704" y="307" font-size="13" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-6.75s">Running</text>
+<text class="show" x="704" y="307" font-size="13" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-6.75s">Frozen</text>
+<text class="run" x="1114" y="295" text-anchor="end" font-size="15" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-6.75s">420 MB RAM</text>
+<text class="show" x="1114" y="295" text-anchor="end" font-size="15" fill="#73D1FA" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" style="animation-delay:-6.75s">420 MB swap</text>
+</g>
+<g class="rise">
+<text x="64" y="114" font-size="54" font-weight="800" fill="url(#tg)" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" textLength="548" lengthAdjust="spacingAndGlyphs">Process Hibernation</text>
+<text x="64" y="172" font-size="54" font-weight="800" fill="url(#tg)" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">Manager</text>
+<text x="66" y="214" font-size="24" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">Freeze idle apps. Get their RAM back.</text>
+<text x="66" y="250" font-size="15" fill="#6B7082" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif" letter-spacing="1.2">CGROUP V2  ·  MEMORY.RECLAIM  ·  NO ROOT  ·  NO DAEMON</text>
+</g>
+<rect x="64" y="284" width="540" height="22" rx="11" fill="#22242D"/>
+<rect x="64" y="284" width="340" height="22" rx="11" fill="#5468F0"><animate attributeName="width" dur="9s" repeatCount="indefinite" keyTimes="0;.28;.34;.82;.90;1" values="340;340;236;236;340;340"/></rect>
+<rect x="404" y="284" width="0" height="22" rx="8" fill="url(#ig)"><animate attributeName="x" dur="9s" repeatCount="indefinite" keyTimes="0;.28;.34;.82;.90;1" values="404;404;300;300;404;404"/><animate attributeName="width" dur="9s" repeatCount="indefinite" keyTimes="0;.28;.34;.82;.90;1" values="0;0;104;104;0;0"/></rect>
+<circle cx="70" cy="333" r="5" fill="#5468F0"/><text x="82" y="338" font-size="13" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">apps in RAM</text>
+<circle cx="190" cy="333" r="5" fill="#73D1FA"/><text x="202" y="338" font-size="13" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Helvetica, Arial, sans-serif">frozen, resting in swap</text>
+</svg>

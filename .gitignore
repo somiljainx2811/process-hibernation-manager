@@ -1,0 +1,19 @@
+# Build output
+build/
+cmake-build-*/
+compile_commands.json
+
+# Fonts are never bundled; the app uses the system's fonts.
+fonts/
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+*.eot
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
