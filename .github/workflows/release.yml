@@ -21,7 +21,7 @@ jobs:
     # Oldest supported runner, so the binary runs on the widest range of glibc versions.
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the tag matches the project version
         run: |
